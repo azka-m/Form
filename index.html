@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Form Pendaftaran — Responsive</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-left: #ff5a5a;
+      --bg-middle: #eaa6d9;
+      --bg-right: #8350ff;
+      --card-bg: rgba(255,255,255,0.98);
+      --panel-bg: rgba(255,255,255,0.94);
+      --accent: #6b2a76;
+      --input-bg: rgba(133,73,166,0.12);
+      --placeholder: rgba(107,42,118,0.45);
+      --card-max-width: 420px;
+      --card-radius: 22px;
+      --gutter: 24px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      min-height:100vh;
+      display:flex;
+      align-items:center;             /* centered vertically on large screens */
+      justify-content:center;
+      padding:48px var(--gutter);
+      font-family:'Poppins',system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+      background: linear-gradient(90deg, var(--bg-left) 0%, var(--bg-middle) 48%, var(--bg-right) 100%);
+      position:relative;
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* decorative radial glow kanan-bawah */
+    body::after{
+      content:'';position:absolute;right:-120px;bottom:-160px;width:700px;height:700px;border-radius:50%;background: radial-gradient(closest-side, rgba(77,33,143,0.28), rgba(77,33,143,0.18) 30%, transparent 60%);pointer-events:none}
+
+    /* CONTAINER: responsive width with max-width so it matches desktop and mobile */
+    .container{
+      width:100%;
+      max-width:var(--card-max-width);
+      margin: 0 auto;
+      border-radius:var(--card-radius);
+      box-shadow:0 16px 40px rgba(0,0,0,0.28);
+      background: linear-gradient(180deg, var(--card-bg), rgba(255,255,255,0.94));
+      padding:18px;
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+
+    .panel{
+      background: linear-gradient(180deg, var(--panel-bg), rgba(255,255,255,0.9));
+      border-radius:16px;padding:22px;box-shadow: inset 0 2px 0 rgba(255,255,255,0.6);
+    }
+
+    h1{font-size:22px;text-align:center;margin:0 0 18px;text-decoration:underline;color:#2a0a2a}
+    form{margin-top:6px}
+
+    .field{margin-bottom:14px}
+    label{display:block;font-size:13px;font-weight:700;margin-bottom:8px;color:#2c0b2c}
+
+    input[type="text"], input[type="date"], input[type="tel"], select{
+      width:100%;padding:14px 16px;border-radius:16px;border:none;background:var(--input-bg);outline:none;color:#3b183b;font-size:14px;box-shadow: inset 0 3px 0 rgba(255,255,255,0.6);
+    }
+    input::placeholder{color:var(--placeholder)}
+
+    select{appearance:none;padding-right:40px;background-image:linear-gradient(45deg, rgba(0,0,0,0.06) 50%, transparent 50%);background-position:calc(100% - 18px) center;background-size:10px 10px;background-repeat:no-repeat}
+
+    .radio-group{display:flex;gap:18px;align-items:center}
+    .radio-group label{font-weight:600;font-size:14px;color:#2b0b2b}
+    .radio-group input{width:16px;height:16px}
+
+    .row{display:flex;gap:14px}
+    .col{flex:1}
+
+    .btn{background: linear-gradient(180deg,#6b2a76, #4a1f59);color:#fff;padding:10px 14px;border-radius:10px;border:none;font-weight:800;cursor:pointer;letter-spacing:0.6px;font-size:13px;box-shadow:0 8px 18px rgba(107,42,118,0.22)}
+    .btn.small{padding:8px 12px;border-radius:8px;font-size:13px}
+    .btn.ghost{background:transparent;color:#3b183b;border:2px solid rgba(107,42,118,0.08);box-shadow:none}
+
+    .actions{display:flex;justify-content:space-between;gap:12px;margin-top:10px}
+    .actions.right{justify-content:flex-end}
+
+    .step{display:none}
+    .step.active{display:block}
+
+    .step:first-child .actions{justify-content:flex-end}
+
+    /* RESPONSIVE ADJUSTMENTS */
+    @media (max-width:1024px){
+      :root{ --card-max-width: 460px; }
+      body{padding:40px var(--gutter);} /* a bit less padding on medium screens */
+    }
+
+    @media (max-width:720px){
+      /* on small screens: let page scroll and align top instead of center */
+      body{align-items:flex-start;padding-top:20px;padding-bottom:80px}
+      .container{width:calc(100% - 32px);max-width:100%;margin:0 auto}
+
+      /* increase touch targets */
+      label{font-size:14px}
+      input[type="text"], select, input[type="tel"], input[type="date"]{padding:14px 14px;font-size:15px}
+
+      /* buttons full width and stacked */
+      .actions{flex-direction:column-reverse;align-items:stretch}
+      .actions .btn{width:100%}
+      .actions .btn.ghost{order:2}
+      .actions .btn.small{padding:12px}
+
+      .row{flex-direction:column}
+    }
+
+    @media (max-width:420px){
+      body{padding-left:12px;padding-right:12px}
+      h1{font-size:20px}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <div class="panel">
+      <h1>Masukkan Data Diri</h1>
+
+      <form id="form">
+        <!-- STEP 1 -->
+        <div class="step active" id="step-1">
+          <div class="field"><label>NIS :</label><input type="text" placeholder="Masukkan NIS" name="nis"></div>
+          <div class="field"><label>NISN :</label><input type="text" placeholder="Masukkan NISN" name="nisn"></div>
+          <div class="field"><label>No KK :</label><input type="text" placeholder="Masukkan No KK" name="nokk"></div>
+          <div class="field"><label>NIK :</label><input type="text" placeholder="Masukkan NIK" name="nik"></div>
+          <div class="field"><label>Nama Lengkap :</label><input type="text" placeholder="Masukkan Nama Lengkap" name="nama_lengkap"></div>
+          <div class="field"><label>Nama Panggilan :</label><input type="text" placeholder="Masukkan Nama Panggilan" name="nama_panggilan"></div>
+          <div class="field"><label>Tempat Lahir :</label><input type="text" placeholder="Masukkan Tempat Lahir" name="tempat_lahir"></div>
+
+          <div style="display:flex;justify-content:flex-end;margin-top:8px">
+            <button type="button" class="btn" data-action="next">SELANJUTNYA</button>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step" id="step-2">
+          <div class="field"><label>Tanggal Lahir :</label><input type="date" name="tanggal_lahir"></div>
+          <div class="field"><label>Agama :</label><input type="text" placeholder="Masukkan Agama" name="agama"></div>
+
+          <div class="field"><label>Jenis Kelamin :</label>
+            <div class="radio-group">
+              <label><input type="radio" name="jk" value="Laki-Laki"> Laki-Laki</label>
+              <label><input type="radio" name="jk" value="Perempuan"> Perempuan</label>
+            </div>
+          </div>
+
+          <div class="field"><label>Alamat :</label><input type="text" placeholder="Masukkan Alamat" name="alamat"></div>
+
+          <div class="field"><label>Kecamatan :</label>
+            <select name="kecamatan"><option>Pilih Kecamatan</option><option>Contoh Kecamatan 1</option></select>
+          </div>
+
+          <div class="field"><label>Kabupaten :</label>
+            <select name="kabupaten"><option>Pilih Kabupaten</option><option>Contoh Kabupaten 1</option></select>
+          </div>
+
+          <div class="field"><label>Provinsi :</label>
+            <select name="provinsi"><option>Pilih Provinsi</option><option>Contoh Provinsi 1</option></select>
+          </div>
+
+          <div class="field"><label>No Telpon :</label><input type="tel" placeholder="Masukkan Nomer Telpon" name="telp"></div>
+
+          <div class="actions">
+            <button type="button" class="btn ghost small" data-action="prev">KEMBALI</button>
+            <button type="button" class="btn small" data-action="next">SELANJUTNYA</button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step" id="step-3">
+          <div class="field"><label>Golongan Darah :</label>
+            <select name="darah"><option>Pilih Golongan Darah</option><option>A</option><option>B</option><option>O</option><option>AB</option></select>
+          </div>
+
+          <div class="row">
+            <div class="col field"><label>Tinggi Badan :</label><input type="text" placeholder="cm" name="tinggi"></div>
+            <div class="col field"><label>Berat Badan :</label><input type="text" placeholder="kg" name="berat"></div>
+          </div>
+
+          <div class="field"><label>Asal Sekolah :</label><input type="text" placeholder="Masukkan Nama Sekolah" name="asal_sekolah"></div>
+          <div class="field"><label>Jurusan :</label>
+            <select name="jurusan"><option>Pilih Jurusan</option><option>IPA</option><option>IPS</option></select>
+          </div>
+
+          <div class="field"><label>Hobi :</label><input type="text" placeholder="Masukkan Hobi" name="hobi"></div>
+          <div class="field"><label>Cita-Cita :</label><input type="text" placeholder="Masukkan Cita-Cita" name="cita"></div>
+          <div class="field"><label>Anak Ke :</label><input type="text" placeholder="" name="anak_ke"></div>
+
+          <div class="actions">
+            <button type="button" class="btn ghost small" data-action="prev">KEMBALI</button>
+            <button type="button" class="btn small" data-action="next">SELANJUTNYA</button>
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="step" id="step-4">
+          <div class="field"><label>Kewarganegaraan :</label><input type="text" placeholder="Masukkan Kewarganegaraan" name="kewarganegaraan"></div>
+
+          <div class="field"><label>Nama Ayah :</label><input type="text" placeholder="Masukkan Nama Ayah" name="nama_ayah"></div>
+          <div class="field"><label>Pekerjaan Ayah :</label><input type="text" placeholder="Masukkan Pekerjaan Ayah" name="pekerjaan_ayah"></div>
+          <div class="field"><label>Penghasilan Ayah :</label><input type="text" placeholder="Masukkan Penghasilan Ayah" name="penghasilan_ayah"></div>
+
+          <div class="field"><label>Nama Ibu :</label><input type="text" placeholder="Masukkan Nama Ibu" name="nama_ibu"></div>
+          <div class="field"><label>Pekerjaan Ibu :</label><input type="text" placeholder="Masukkan Pekerjaan Ibu" name="pekerjaan_ibu"></div>
+          <div class="field"><label>Penghasilan Ibu :</label><input type="text" placeholder="Masukkan Penghasilan Ibu" name="penghasilan_ibu"></div>
+
+          <div class="field"><label>No Telpon Orang Tua :</label><input type="tel" placeholder="Masukkan Nomor Telpon Orang Tua" name="telp_ortu"></div>
+
+          <div class="actions">
+            <button type="button" class="btn ghost small" data-action="prev">KEMBALI</button>
+            <button type="submit" class="btn small">SELESAI</button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const steps = Array.from(document.querySelectorAll('.step'));
+      let current = 0;
+      function show(i){
+        steps.forEach((s,idx)=> s.classList.toggle('active', idx===i));
+        current = i;
+        // scroll page to top on step change so card remains visible on small screens
+        window.scrollTo({top:0,behavior:'smooth'});
+      }
+      document.querySelectorAll('[data-action="next"]').forEach(el=> el.addEventListener('click', ()=>{
+        if(current < steps.length -1) show(current+1);
+      }));
+      document.querySelectorAll('[data-action="prev"]').forEach(el=> el.addEventListener('click', ()=>{
+        if(current > 0) show(current-1);
+      }));
+
+      // submit handler — demo
+      document.getElementById('form').addEventListener('submit', function(e){
+        e.preventDefault();
+        const data = new FormData(this);
+        const out = {};
+        for(const [k,v] of data.entries()) out[k]=v;
+        console.log('Form data:', out);
+        alert('Form selesai. Data dikirim (demo). Cek console.');
+      });
+    })();
+  </script>
+</body>
+</html>
